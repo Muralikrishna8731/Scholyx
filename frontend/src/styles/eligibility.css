@@ -1,0 +1,346 @@
+.eligibility-checker {
+  scroll-margin-top: 100px;
+}
+
+.eligibility-start > p,
+.eligibility-auth-note {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.eligibility-check-button,
+.eligibility-recheck-button,
+.eligibility-profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--teal);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.eligibility-check-button {
+  margin-top: 16px;
+}
+
+.eligibility-check-button:hover:not(:disabled),
+.eligibility-recheck-button:hover,
+.eligibility-profile-link:hover {
+  background: var(--dark-teal);
+}
+
+.eligibility-check-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.eligibility-auth-note {
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+.eligibility-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eligibility-spinner {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 2px solid var(--border);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: eligibility-spin 0.7s linear infinite;
+}
+
+@keyframes eligibility-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.eligibility-error {
+  display: grid;
+  justify-items: start;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eligibility-error .eligibility-recheck-button {
+  background: #B91C1C;
+}
+
+.eligibility-result {
+  display: grid;
+  gap: 18px;
+}
+
+.eligibility-overall {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.eligibility-overall--eligible {
+  border-color: #BBF7D0;
+  background: #F0FDF4;
+  color: #166534;
+}
+
+.eligibility-overall--ineligible {
+  border-color: #FECACA;
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+.eligibility-overall--incomplete,
+.eligibility-overall--unknown {
+  border-color: #FDE68A;
+  background: #FFFBEB;
+  color: #B45309;
+}
+
+.eligibility-overall-icon,
+.eligibility-criterion-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.eligibility-overall h3 {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.eligibility-overall p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.eligibility-missing {
+  padding: 15px;
+  border: 1px solid #FDE68A;
+  border-radius: 10px;
+  background: #FFFBEB;
+  color: #854D0E;
+}
+
+.eligibility-missing strong {
+  font-size: 13px;
+}
+
+.eligibility-missing p {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.eligibility-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.eligibility-profile-link {
+  background: #0D9488;
+}
+
+.eligibility-recheck-button {
+  min-height: 39px;
+}
+
+.eligibility-missing .eligibility-recheck-button {
+  border: 1px solid #D6D3D1;
+  background: #FFFFFF;
+  color: #334155;
+}
+
+.eligibility-missing .eligibility-recheck-button:hover {
+  border-color: var(--teal);
+  background: #F0FBF9;
+  color: var(--dark-teal);
+}
+
+.eligibility-criteria-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.eligibility-criterion {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.eligibility-criterion-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.eligibility-criterion-icon {
+  width: 25px;
+  height: 25px;
+  font-size: 14px;
+}
+
+.eligibility-criterion--passed .eligibility-criterion-icon,
+.eligibility-criterion--passed .eligibility-criterion-status {
+  color: #15803D;
+}
+
+.eligibility-criterion--failed .eligibility-criterion-icon,
+.eligibility-criterion--failed .eligibility-criterion-status {
+  color: #B91C1C;
+}
+
+.eligibility-criterion--unknown .eligibility-criterion-icon,
+.eligibility-criterion--unknown .eligibility-criterion-status {
+  color: #B45309;
+}
+
+.eligibility-criterion--not-applicable .eligibility-criterion-icon,
+.eligibility-criterion--not-applicable .eligibility-criterion-status {
+  color: var(--secondary);
+}
+
+.eligibility-criterion-title {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.eligibility-criterion-title h3 {
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.eligibility-criterion-status {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.eligibility-criterion-reason {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.eligibility-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+}
+
+.eligibility-values div {
+  min-width: 0;
+}
+
+.eligibility-values dt {
+  color: var(--secondary);
+  font-size: 10px;
+}
+
+.eligibility-values dd {
+  margin-top: 2px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.eligibility-empty-criteria {
+  grid-column: 1 / -1;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.eligibility-disclaimer {
+  color: var(--secondary);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.eligibility-back-link {
+  width: fit-content;
+  color: var(--dark-teal);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.eligibility-back-link:hover {
+  text-decoration: underline;
+}
+
+.eligibility-check-button:focus-visible,
+.eligibility-recheck-button:focus-visible,
+.eligibility-profile-link:focus-visible,
+.eligibility-back-link:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .eligibility-criteria-results {
+    grid-template-columns: 1fr;
+  }
+
+  .eligibility-result-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .eligibility-profile-link,
+  .eligibility-result-actions .eligibility-recheck-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eligibility-spinner {
+    animation: none;
+  }
+}

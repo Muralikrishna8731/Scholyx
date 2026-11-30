@@ -194,6 +194,22 @@ export function fetchProfile({ signal } = {}) {
   return authRequest("profile/me/", { signal });
 }
 
+export function updateProfile(profile, { signal } = {}) {
+  return authRequest("profile/me/", {
+    method: "PATCH",
+    body: profile,
+    signal,
+  });
+}
+
+export function checkScholarshipEligibility(scholarshipId, { signal } = {}) {
+  return authRequest("eligibility/check/", {
+    method: "POST",
+    body: { scholarship_id: scholarshipId },
+    signal,
+  });
+}
+
 export async function logoutStudent({ signal } = {}) {
   const tokens = readTokens();
 

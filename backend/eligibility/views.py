@@ -9,9 +9,13 @@ from scholarships.models import Scholarship
 from .services import evaluate_eligibility
 
 
-@api_view(["GET"])
-@permission_classes([IsAuthenticated])
-def scholarship_eligibility(request, scholarship_id):
+def _eligibility_response(request, scholarship_id):
+    if scholarship_id is None:
+        return Response(
+            {"detail": "A valid scholarship_id is required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
     try:
         scholarship = Scholarship.objects.get(
             id=scholarship_id,
@@ -33,3 +37,33 @@ def scholarship_eligibility(request, scholarship_id):
 
     result = evaluate_eligibility(scholarship, student)
     return Response(result, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def scholarship_eligibility(request, scholarship_id):
+    return _eligibility_response(request, scholarship_id)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def check_scholarship_eligibility(request):
+    data = request.data
+    scholarship_id = (
+        data.get("scholarship_id") if isinstance(data, dict) else None
+    )
+
+    if isinstance(scholarship_id, bool):
+        scholarship_id = None
+    elif isinstance(scholarship_id, str) and scholarship_id.isdecimal():
+        scholarship_id = int(scholarship_id)
+    elif not isinstance(scholarship_id, int):
+        scholarship_id = None
+
+    if scholarship_id is None:
+        return Response(
+            {"detail": "A valid scholarship_id is required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    return _eligibility_response(request, scholarship_id)

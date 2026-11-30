@@ -691,6 +691,60 @@ class ScholarshipEligibilityAPITests(APITestCase):
             },
         )
 
+    def test_post_check_uses_scholarship_id_from_request_body(self):
+        response = self.client.post(
+            reverse("eligibility-check"),
+            {"scholarship_id": self.scholarship.id},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.data["scholarship_id"],
+            self.scholarship.id,
+        )
+        self.assertEqual(response.data["overall_status"], "eligible")
+
+    def test_post_check_requires_a_valid_scholarship_id(self):
+        response = self.client.post(
+            reverse("eligibility-check"),
+            {"scholarship_id": "not-an-id"},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+    def test_post_check_unknown_scholarship_returns_not_found(self):
+        response = self.client.post(
+            reverse("eligibility-check"),
+            {"scholarship_id": self.scholarship.id + 1000},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_post_check_supports_the_endpoint_without_trailing_slash(self):
+        response = self.client.post(
+            reverse("eligibility-check-no-slash"),
+            {"scholarship_id": self.scholarship.id},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+    def test_post_check_requires_authentication(self):
+        self.client.force_authenticate(user=None)
+        response = self.client.post(
+            reverse("eligibility-check"),
+            {"scholarship_id": self.scholarship.id},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
     def test_student_failing_a_criterion_is_ineligible(self):
         self.scholarship.minimum_percentage = Decimal("90.00")
         self.scholarship.save()

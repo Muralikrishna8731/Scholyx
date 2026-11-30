@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import EligibilityCriteria from "../components/EligibilityCriteria";
+import EligibilityChecker from "../components/eligibility/EligibilityChecker.jsx";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import RequiredDocuments from "../components/RequiredDocuments";
 import { useAuth } from "../context/auth.js";
 import { fetchScholarshipDetails } from "../services/api";
 import "../styles/scholarshipDetails.css";
+import "../styles/eligibility.css";
 
 function formatAmount(amount) {
   const value = Number(amount);
@@ -67,19 +69,12 @@ function getStatus(scholarship) {
 
 function ScholarshipDetails() {
   const { id } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
   const { status: authStatus } = useAuth();
   const [result, setResult] = useState({
     id: null,
     status: "loading",
     scholarship: null,
   });
-  const [eligibilityNotice, setEligibilityNotice] = useState({
-    id: null,
-    message: "",
-  });
-
   useEffect(() => {
     if (!/^[1-9]\d*$/.test(id || "")) {
       return undefined;
@@ -120,26 +115,6 @@ function ScholarshipDetails() {
       : "loading";
   const scholarship =
     requestState === "ready" ? result.scholarship : null;
-
-  const handleEligibilityCheck = () => {
-    if (authStatus !== "authenticated") {
-      navigate("/login", {
-        state: {
-          from: {
-            pathname: location.pathname,
-            search: location.search,
-            hash: location.hash,
-          },
-        },
-      });
-      return;
-    }
-    setEligibilityNotice({
-      id,
-      message:
-        "Eligibility checking will be available soon. You can review the criteria above in the meantime.",
-    });
-  };
 
   const renderPageState = (title, message, isError = false) => (
     <main className="scholarship-details-page">
@@ -207,6 +182,10 @@ function ScholarshipDetails() {
               </header>
 
               <EligibilityCriteria scholarship={scholarship} />
+              <EligibilityChecker
+                key={scholarship.id}
+                scholarshipId={scholarship.id}
+              />
               <RequiredDocuments documents={scholarship.required_documents} />
             </div>
 
@@ -233,16 +212,6 @@ function ScholarshipDetails() {
                     </span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className="details-action-button"
-                  onClick={handleEligibilityCheck}
-                  disabled={authStatus === "loading"}
-                >
-                  {authStatus === "loading"
-                    ? "Checking session…"
-                    : "Check Eligibility"}
-                </button>
                 {scholarship.application_url ? (
                   <a
                     className="details-action-button details-action-secondary"
@@ -266,11 +235,6 @@ function ScholarshipDetails() {
                   >
                     Track Application
                   </button>
-                )}
-                {eligibilityNotice.id === id && eligibilityNotice.message && (
-                  <p className="eligibility-notice" role="status">
-                    {eligibilityNotice.message}
-                  </p>
                 )}
               </section>
             </aside>
