@@ -339,3 +339,43 @@ export function fetchScholarshipDetails(id, { signal } = {}) {
 export function fetchScholarshipFilterOptions({ signal } = {}) {
   return apiRequest("scholarships/filter-options/", { signal });
 }
+
+
+
+
+/* APPLICATION TRACKING API */
+
+// Get applications belonging to the logged-in student
+export function fetchApplications({ signal } = {}) {
+  return authRequest("applications/", { signal });
+}
+
+// Start tracking a scholarship
+export function createApplication(scholarshipId, { signal } = {}) {
+  return authRequest("applications/", {
+    method: "POST",
+    signal,
+    body: {
+      scholarship: scholarshipId,
+      status: "INTERESTED",
+      notes: "",
+    },
+  });
+}
+
+// Update application status or notes
+export function updateApplication(
+  applicationId,
+  changes,
+  { signal } = {},
+) {
+  return authRequest(
+    `applications/${encodeURIComponent(applicationId)}/`,
+    {
+      method: "PATCH",
+      signal,
+      body: changes,
+    },
+  );
+}
+

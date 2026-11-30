@@ -1,8 +1,10 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { AuthProvider } from "./context/AuthProvider.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+
 import About from "./pages/About";
+import Applications from "./pages/Applications";
 import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -19,12 +21,19 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/scholarships" element={<Scholarships />} />
+
+          <Route
+            path="/scholarships"
+            element={<Scholarships />}
+          />
+
           <Route
             path="/scholarships/:id"
             element={<ScholarshipDetails />}
           />
+
           <Route path="/about" element={<About />} />
+
           <Route
             path="/dashboard"
             element={
@@ -33,11 +42,21 @@ function App() {
               </ProtectedRoute>
             }
           />
+
           <Route
             path="/profile"
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/applications"
+            element={
+              <ProtectedRoute>
+                <Applications />
               </ProtectedRoute>
             }
           />
