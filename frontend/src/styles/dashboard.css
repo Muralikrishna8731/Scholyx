@@ -754,6 +754,30 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 24px;
+  padding: 16px 20px;
+  border-color: #D9EEEB;
+  background: #F2FBFA;
+}
+
+.email-verification-copy {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.email-verification-copy svg {
+  flex: none;
+  color: var(--dark-teal);
+}
+
+.email-verification-banner button {
+  font-family: inherit;
+  min-height: 38px;
+  padding: 9px 16px;
 }
 
 .email-verification-banner [role="alert"],
