@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block title %}Scholarship Deadline Reminder – 2 Days Remaining{% endblock %}
+{% block content %}
+<h1 style="margin:0;color:#142d4e;font-size:24px;">2 days left to apply</h1>
+<p>Hi {{ name }},</p>
+<p>The deadline for <strong>{{ scholarship.name }}</strong> from {{ scholarship.provider }} is <strong>{{ scholarship.deadline|date:"j F Y" }}</strong>.</p>
+{% if scholarship.amount %}<p>Scholarship amount: ₹{{ scholarship.amount|floatformat:2 }}</p>{% endif %}
+<p>{% include "emails/button.html" with url=details_url label="View scholarship details" only %}</p>
+{% if application_url %}<p><a href="{{ application_url }}" style="color:#0f766e;">Open official application portal</a></p>{% endif %}
+{% endblock %}

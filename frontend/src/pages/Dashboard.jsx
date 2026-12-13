@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import EmailVerificationBanner from "../components/EmailVerificationBanner";
 import Navbar from "../components/Navbar";
 import ProfileCompletion from "../components/ProfileCompletion";
 import { useAuth } from "../context/auth.js";
@@ -215,9 +216,19 @@ function Dashboard() {
 
     loadDashboard();
 
+    function refreshProfile() {
+      fetchProfile({ signal: controller.signal })
+        .then((latestProfile) => {
+          if (!ignore) setProfile(latestProfile);
+        })
+        .catch(() => {});
+    }
+
+    window.addEventListener("focus", refreshProfile);
     return () => {
       ignore = true;
       controller.abort();
+      window.removeEventListener("focus", refreshProfile);
     };
   }, [retryCount, logout, navigate, location]);
 
@@ -298,6 +309,11 @@ function Dashboard() {
               <span aria-hidden="true">→</span>
             </Link>
           </section>
+
+          <EmailVerificationBanner
+            verified={profile?.email_verified}
+            onVerified={() => setProfile((current) => ({ ...current, email_verified: true }))}
+          />
 
           <section aria-labelledby="dashboard-overview-title">
             <div className="dashboard-section-heading">

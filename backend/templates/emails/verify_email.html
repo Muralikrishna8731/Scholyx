@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+{% block title %}Verify your email address – Scholyx{% endblock %}
+{% block content %}
+<h1 style="margin:0;color:#142d4e;font-size:24px;">Verify your email address</h1>
+<p>Hi {{ name }},</p>
+<p>Verify your email address to receive reminders about upcoming scholarship deadlines.</p>
+<p>{% include "emails/button.html" with url=verification_url label="Verify Email" only %}</p>
+<p>This link expires in {{ expiry_hours }} hours. If you did not request it, you can ignore this email.</p>
+{% endblock %}

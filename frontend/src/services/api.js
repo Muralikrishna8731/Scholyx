@@ -18,7 +18,7 @@ export class ApiError extends Error {
 
 export async function apiRequest(
   path,
-  { method = "GET", body, signal, headers: extraHeaders } = {},
+  { method = "GET", body, signal, headers: extraHeaders, timeout = 15000 } = {},
 ) {
   const url = `${API_BASE_URL}/${String(path).replace(/^\/+/, "")}`;
   const headers = { Accept: "application/json", ...extraHeaders };
@@ -30,7 +30,7 @@ export async function apiRequest(
   let response;
 
   try {
-    const timeoutSignal = AbortSignal.timeout?.(15000);
+    const timeoutSignal = AbortSignal.timeout?.(timeout);
     const requestSignal =
       signal && timeoutSignal
         ? AbortSignal.any([signal, timeoutSignal])
@@ -192,6 +192,14 @@ export async function loginStudent(
 
 export function fetchProfile({ signal } = {}) {
   return authRequest("profile/me/", { signal });
+}
+
+export function requestEmailVerification() {
+  return authRequest("auth/email/request/", { method: "POST", timeout: 45000 });
+}
+
+export function confirmEmailVerification(token) {
+  return apiRequest("auth/email/confirm/", { method: "POST", body: { token } });
 }
 
 export function updateProfile(profile, { signal } = {}) {

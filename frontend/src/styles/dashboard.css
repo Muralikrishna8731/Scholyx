@@ -747,3 +747,28 @@
     transform: none;
   }
 }
+.email-verification-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 24px;
+}
+
+.email-verification-banner [role="alert"],
+.email-verification-page [role="alert"] {
+  color: #9f1239;
+}
+
+.email-verification-page {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.email-verification-banner button:disabled,
+.email-verification-page button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

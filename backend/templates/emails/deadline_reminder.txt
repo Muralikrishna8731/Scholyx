@@ -1,0 +1,11 @@
+{% autoescape off %}Hi {{ name }},
+
+You have 2 days left to apply for {{ scholarship.name }} from {{ scholarship.provider }}.
+Application deadline: {{ scholarship.deadline|date:"j F Y" }}
+{% if scholarship.amount %}Scholarship amount: ₹{{ scholarship.amount|floatformat:2 }}
+{% endif %}
+View scholarship details: {{ details_url }}
+{% if application_url %}Official application portal: {{ application_url }}
+{% endif %}
+Scholyx
+{% endautoescape %}

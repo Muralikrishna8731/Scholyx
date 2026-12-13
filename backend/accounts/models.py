@@ -105,6 +105,27 @@ class StudentProfile(models.Model):
     )
 
     full_name = models.CharField(max_length=150)
+    verified_email = models.EmailField(blank=True, editable=False)
+    email_verification_digest = models.CharField(
+        max_length=64, blank=True, editable=False, db_index=True
+    )
+    email_verification_address = models.EmailField(blank=True, editable=False)
+    email_verification_requested_at = models.DateTimeField(null=True, blank=True, editable=False)
+
+    @property
+    def email_verified(self):
+        return bool(self.verified_email and self.verified_email == self.user.email)
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding and kwargs.get("update_fields") is None:
+            # Profile and admin edits must not restore stale verification fields.
+            deferred = self.get_deferred_fields()
+            kwargs["update_fields"] = [
+                field.name for field in self._meta.concrete_fields
+                if field.editable and not field.primary_key and field.attname not in deferred
+            ]
+        return super().save(*args, **kwargs)
+
     date_of_birth = models.DateField(null=True, blank=True)
     gender = models.CharField(
         max_length=20, choices=GENDER_CHOICES, blank=True

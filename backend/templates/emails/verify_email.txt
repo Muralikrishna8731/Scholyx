@@ -1,0 +1,10 @@
+{% autoescape off %}Hi {{ name }},
+
+Verify your email address to receive reminders about upcoming scholarship deadlines.
+
+Verify Email: {{ verification_url }}
+
+This link expires in {{ expiry_hours }} hours. If you did not request it, you can ignore this email.
+
+Scholyx
+{% endautoescape %}
