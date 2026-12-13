@@ -3,11 +3,14 @@ from secrets import token_urlsafe
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied
-from django.shortcuts import redirect
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
+from django.utils.html import format_html
+from django.utils.text import slugify
 
-from .admin_import import ScholarshipJSONImportForm
+from .admin_import import BOOLEAN_FIELDS, LOOKUPS, NUMBER_FIELDS, TEXT_FIELDS, ScholarshipJSONImportForm
 
 from .option_catalog import district_option_label
 from .models import (
@@ -72,9 +75,35 @@ class ScholarshipAdmin(admin.ModelAdmin):
 
 	def get_urls(self):
 		return [
+			path("<int:object_id>/export-json/", self.admin_site.admin_view(self.export_json_view),
+				 name="scholarships_scholarship_export_json"),
 			path("import-json/", self.admin_site.admin_view(self.import_json_view),
 				 name="scholarships_scholarship_import_json"),
 		] + super().get_urls()
+
+	@admin.display(description="Export")
+	def export_json_link(self, obj):
+		url = reverse("admin:scholarships_scholarship_export_json", args=[obj.pk],
+					  current_app=self.admin_site.name)
+		return format_html('<a href="{}">Export JSON</a>', url)
+
+	def export_json_view(self, request, object_id):
+		scholarship = get_object_or_404(self.get_queryset(request), pk=object_id)
+		if not self.has_view_or_change_permission(request, scholarship):
+			raise PermissionDenied
+
+		fields = (*TEXT_FIELDS, *NUMBER_FIELDS, *BOOLEAN_FIELDS, "year_of_study", "status")
+		data = {field: getattr(scholarship, field) for field in fields}
+		for field in LOOKUPS:
+			data[field] = [option.code or option.name for option in getattr(scholarship, field).all()]
+		data["required_documents"] = list(
+			scholarship.required_documents.values("name", "description", "is_mandatory")
+		)
+		name = slugify(scholarship.name)[:90] or "scholarship"
+		return JsonResponse(
+			data, json_dumps_params={"indent": 2, "ensure_ascii": False},
+			headers={"Content-Disposition": f'attachment; filename="{name}-{scholarship.pk}.json"'},
+		)
 
 	def import_json_view(self, request):
 		if not self.has_add_permission(request):
@@ -140,7 +169,7 @@ class ScholarshipAdmin(admin.ModelAdmin):
 			request.session.pop(self.import_session_key, None)
 		return super().response_add(request, obj, post_url_continue)
 
-	list_display = ("name", "provider", "amount", "display_deadline", "status")
+	list_display = ("name", "provider", "amount", "display_deadline", "status", "export_json_link")
 	form = ScholarshipAdminForm
 	list_filter = ("status", "gender", StudyYearFilter, "pwd", "minority")
 	search_fields = ("name", "provider")

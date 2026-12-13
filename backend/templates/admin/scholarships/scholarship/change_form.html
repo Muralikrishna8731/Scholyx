@@ -1,5 +1,12 @@
 ﻿{% extends "admin/change_form.html" %}
 
+{% block object-tools-items %}
+  {% if original %}
+    <li><a href="{% url 'admin:scholarships_scholarship_export_json' original.pk %}">Export JSON</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
 {% block form_top %}
   {{ block.super }}
   {% if scholarship_import_review %}
