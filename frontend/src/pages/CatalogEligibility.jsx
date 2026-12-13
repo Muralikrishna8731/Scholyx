@@ -104,8 +104,9 @@ function CatalogEligibility() {
                   <ul>
                     {results.map(({ scholarship_id, scholarship_name, criteria }) => (
                       <li key={scholarship_id}>
-                        <Link className="eligibility-back-link" to={`/scholarships/${scholarship_id}`}>
-                          {scholarship_name}
+                        <Link className="catalog-scholarship-link" to={`/scholarships/${scholarship_id}`}>
+                          <span className="eligibility-back-link">{scholarship_name}</span>
+                          <span className="eligibility-details-button">View Details</span>
                         </Link>
                         <details>
                           <summary>View criteria</summary>

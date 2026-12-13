@@ -10,6 +10,7 @@
 }
 
 .eligibility-check-button,
+.eligibility-details-button,
 .eligibility-recheck-button,
 .eligibility-profile-link {
   display: inline-flex;
@@ -34,6 +35,7 @@
 }
 
 .eligibility-check-button:hover:not(:disabled),
+.catalog-scholarship-link:hover .eligibility-details-button,
 .eligibility-recheck-button:hover,
 .eligibility-profile-link:hover {
   background: var(--dark-teal);
@@ -348,6 +350,16 @@
   background: var(--white);
 }
 
+.catalog-scholarship-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
 .catalog-eligibility-group details {
   margin-top: 6px;
   color: var(--secondary);
@@ -363,6 +375,7 @@
   margin-top: 10px;
 }
 
+.catalog-scholarship-link:focus-visible,
 .eligibility-check-button:focus-visible,
 .eligibility-recheck-button:focus-visible,
 .eligibility-profile-link:focus-visible,
