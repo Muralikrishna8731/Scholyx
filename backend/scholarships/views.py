@@ -5,16 +5,22 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from . import schema
 from .models import Category, Course, Scholarship, State, study_year_filter
 from .serializers import (
     ScholarshipListSerializer,
     ScholarshipQuerySerializer,
     ScholarshipSerializer,
 )
+
+
 class ScholarshipPagination(PageNumberPagination):
     page_size = 9
     page_size_query_param = "page_size"
     max_page_size = 30
+
+
+@schema.listing
 class ScholarshipListView(generics.ListAPIView):
     serializer_class = ScholarshipListSerializer
     permission_classes = [AllowAny]
@@ -78,6 +84,7 @@ class ScholarshipListView(generics.ListAPIView):
         )
 
 
+@schema.retrieve
 class ScholarshipDetailView(generics.RetrieveAPIView):
     serializer_class = ScholarshipSerializer
     permission_classes = [AllowAny]
@@ -126,6 +133,7 @@ def serialize_options(model):
 class ScholarshipFilterOptionsView(APIView):
     permission_classes = [AllowAny]
 
+    @schema.options
     def get(self, request):
         return Response(
             {

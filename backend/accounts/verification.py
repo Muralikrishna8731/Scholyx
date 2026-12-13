@@ -14,6 +14,7 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
+from . import schema
 from .models import StudentProfile
 from .notification_email import send_notification
 
@@ -44,6 +45,7 @@ def token_digest(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+@schema.request_email
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def request_email_verification(request):
@@ -99,6 +101,7 @@ def request_email_verification(request):
     return Response({"detail": "Verification email sent. Check your inbox."})
 
 
+@schema.confirm_email
 @api_view(["POST"])
 @authentication_classes([])
 @permission_classes([AllowAny])

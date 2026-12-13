@@ -4,10 +4,12 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from . import schema
 from .models import StudentProfile
 from .serializers import LogoutSerializer, RegistrationSerializer,StudentProfileSerializer
 
 
+@schema.logout
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def logout(request):
@@ -24,6 +26,7 @@ def logout(request):
     )
 
 
+@schema.registration
 @api_view(["POST"])
 def register(request):
     serializer = RegistrationSerializer(data=request.data)
@@ -52,6 +55,8 @@ def register(request):
         status=status.HTTP_400_BAD_REQUEST,
     )
 
+@schema.read_profile
+@schema.edit_profile
 @api_view(["GET", "PATCH"])
 @permission_classes([IsAuthenticated])
 def my_profile(request):

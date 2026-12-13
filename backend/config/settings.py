@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'rest_framework',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
     'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
     
@@ -170,7 +172,34 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "config.api_schema.ScholyxSchema",
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Scholyx API",
+    "VERSION": "1.0.0",
+    "DESCRIPTION": (
+        "Browse active scholarships without signing in. For protected operations, "
+        "POST your username and password to /api/auth/login/, then paste only the "
+        "access token into Authorize. Swagger adds the Bearer prefix. Use the refresh "
+        "token in the body of refresh and logout requests. Replace example IDs and "
+        "tokens with your own. Try it out sends real requests to this server.\n\n"
+        "Use application/json for request bodies. Malformed JSON returns 400, an unsupported "
+        "request media type returns 415, an unsupported method returns 405, and an unacceptable "
+        "response format returns 406. These errors use a JSON detail string."
+    ),
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "SWAGGER_UI_SETTINGS": {"deepLinking": True, "validatorUrl": None},
+    "ENUM_NAME_OVERRIDES": {
+        "ApplicationStatus": "applications.models.Application.Status",
+        "ScholarshipStatus": "scholarships.models.Scholarship.Status",
+        "ScholarshipGender": "scholarships.models.Scholarship.Gender",
+        "StudentGender": "accounts.models.StudentProfile.GENDER_CHOICES",
+    },
 }

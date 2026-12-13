@@ -6,6 +6,7 @@ from rest_framework import status
 
 from accounts.models import StudentProfile
 from scholarships.models import Scholarship
+from . import schema
 from .services import evaluate_eligibility
 
 
@@ -39,6 +40,7 @@ def _eligibility_response(request, scholarship_id):
     return Response(result, status=status.HTTP_200_OK)
 
 
+@schema.catalog
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def catalog_eligibility(request):
@@ -61,12 +63,14 @@ def catalog_eligibility(request):
     })
 
 
+@schema.by_id
 @api_view(["GET"])
 @permission_classes([IsAuthenticated])
 def scholarship_eligibility(request, scholarship_id):
     return _eligibility_response(request, scholarship_id)
 
 
+@schema.check
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
 def check_scholarship_eligibility(request):
