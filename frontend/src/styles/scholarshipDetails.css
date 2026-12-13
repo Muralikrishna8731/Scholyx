@@ -368,10 +368,16 @@
   color: var(--dark-teal);
 }
 
-.details-action-muted,
-.details-action-muted:disabled {
+.details-action-muted {
   background: #F1F5F9;
   color: var(--secondary);
+}
+
+.details-action-muted:hover:not(:disabled) {
+  color: var(--white);
+}
+
+.details-action-muted:disabled {
   cursor: not-allowed;
 }
 
