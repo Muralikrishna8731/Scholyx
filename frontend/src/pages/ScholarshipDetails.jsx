@@ -221,7 +221,10 @@ function ScholarshipDetails() {
         },
       });
     } catch (error) {
+      const scholarshipErrors = error?.data?.scholarship;
       const message =
+        (Array.isArray(scholarshipErrors) && scholarshipErrors[0]) ||
+        error?.data?.detail ||
         error?.message ||
         error?.detail ||
         error?.response?.data?.detail ||

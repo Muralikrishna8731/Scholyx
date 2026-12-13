@@ -14,6 +14,7 @@ import "../styles/profile.css";
 const PROFILE_SECTIONS = [
   {
     title: "Personal information",
+    showEmail: true,
     description: "Basic details used to identify your scholarship eligibility.",
     fields: [
       { name: "full_name", label: "Full name", type: "text", required: true },
@@ -366,7 +367,7 @@ function Profile() {
   const returnTo = location.state?.from;
 
   const [values, setValues] = useState(EMPTY_VALUES);
-  const [savedValues, setSavedValues] = useState(EMPTY_VALUES);
+  const [savedProfile, setSavedProfile] = useState(null);
   const [pageStatus, setPageStatus] = useState("loading");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("success");
@@ -385,7 +386,7 @@ function Profile() {
         if (!controller.signal.aborted) {
           const formValues = toFormValues(profile);
           setValues(formValues);
-          setSavedValues(formValues);
+          setSavedProfile(profile);
           setAcademicScoreType(getAcademicScoreType(formValues));
           setPageStatus("ready");
         }
@@ -438,13 +439,14 @@ function Profile() {
   };
 
   const handleEdit = () => {
-    setValues(savedValues);
+    setValues(toFormValues(savedProfile));
     setFieldErrors({});
     setMessage("");
     setEditing(true);
   };
 
   const handleCancel = () => {
+    const savedValues = toFormValues(savedProfile);
     setValues(savedValues);
     setAcademicScoreType(getAcademicScoreType(savedValues));
     setFieldErrors({});
@@ -476,7 +478,7 @@ function Profile() {
       const updatedValues = toFormValues(profile);
 
       setValues(updatedValues);
-      setSavedValues(updatedValues);
+      setSavedProfile(profile);
       setAcademicScoreType(getAcademicScoreType(updatedValues));
       setEditing(false);
       setMessage("Your profile has been updated successfully.");
@@ -685,6 +687,23 @@ function Profile() {
                       )}
 
                       <div className="profile-form">
+                        {section.showEmail && (
+                          <div className="profile-field">
+                            <label htmlFor="profile-email">
+                              Email address{editing && " (read-only)"}
+                              {savedProfile.email_verified && (
+                                <span className="profile-email-verified">
+                                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor" />
+                                    <path d="M4 8l3 3 5-6" fill="none" stroke="white" strokeWidth="2" />
+                                  </svg>
+                                  Verified
+                                </span>
+                              )}
+                            </label>
+                            <input id="profile-email" type="email" value={savedProfile.email ?? ""} readOnly />
+                          </div>
+                        )}
                         {visibleFields.map(renderField)}
                       </div>
                     </section>

@@ -296,6 +296,19 @@
   font-family: inherit;
 }
 
+.profile-field label .profile-email-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+  color: #047857;
+}
+
+.profile-field input:read-only {
+  background: #F8FAFC;
+}
+
 .profile-field input:focus,
 .profile-field select:focus {
   border-color: #0D9488;

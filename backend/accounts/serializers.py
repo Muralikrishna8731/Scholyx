@@ -93,12 +93,14 @@ class RegistrationSerializer(serializers.ModelSerializer):
         return profile
 
 class StudentProfileSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField(source="user.email", read_only=True)
     email_verified = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = StudentProfile
         fields = [
             "id",
+            "email",
             "email_verified",
             "full_name",
             "date_of_birth",

@@ -42,6 +42,18 @@ class EmailVerificationTests(APITestCase):
             email_verification_requested_at=timezone.now() - timedelta(**kwargs)
         )
 
+    def test_profile_email_and_verification_are_read_only(self):
+        url = reverse("my-profile")
+        self.assertEqual(self.client.get(url).data["email"], self.user.email)
+        response = self.client.patch(
+            url, {"email": "other@example.com", "email_verified": True}, format="json"
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["email"], "student@example.com")
+        self.assertFalse(response.data["email_verified"])
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.email, "student@example.com")
+
     def test_default_status_and_single_use_confirmation_without_login(self):
         profile_url = reverse("my-profile")
         self.assertFalse(self.client.get(profile_url).data["email_verified"])
